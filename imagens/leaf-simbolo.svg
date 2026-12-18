@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="leafsimbolo" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#2c7438"/>
+      <stop offset="0.55" stop-color="#4f9d58"/>
+      <stop offset="1" stop-color="#b9d15a"/>
+    </linearGradient>
+    <radialGradient id="glowsimbolo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#b9d15a" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#b9d15a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  
+  
+  <path d="M 96.51 380.61 C 79.86 234.37 203.46 96.70 413.00 128.20 C 391.07 330.26 240.75 427.16 96.51 380.61 Z" fill="url(#leafsimbolo)"/>
+  <path d="M 82.75 422.18 L 96.51 380.61 L 390.67 145.65 M 157.11 333.26 Q 188.61 288.10 183.83 209.65 M 229.48 274.66 Q 260.73 229.18 256.50 158.01 M 301.98 216.22 Q 325.78 180.94 325.68 134.78 M 182.63 313.32 Q 229.63 294.58 297.67 315.91 M 261.13 249.42 Q 308.13 230.68 361.07 245.83 M 330.44 193.48 Q 361.81 181.03 391.47 186.12" stroke="#0c140e" stroke-opacity="0.55" stroke-width="8.36" stroke-linecap="round" fill="none"/>
+  <path d="M 82.75 422.18 L 96.51 380.61" stroke="#2c7438" stroke-width="11.70" stroke-linecap="round"/>
+</svg>
