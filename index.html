@@ -101,6 +101,8 @@ nav.menu a.botao-menu:hover { background: #5aae63; }
 .botao.desativado { background: rgba(79, 157, 88, 0.22); color: #cfe6d0; box-shadow: none; cursor: default; }
 .botao.desativado:hover { transform: none; }
 .botao svg { width: 18px; height: 18px; }
+.botao[hidden], .info-versao[hidden] { display: none; }
+.cartao-baixar .botao { margin: 6px 8px 0 0; }
 .info-versao { color: var(--muted); font-size: 14px; margin-top: 16px; }
 .vitrine { position: relative; margin: 70px auto 0; max-width: 1120px; }
 .vitrine::before { content: ""; position: absolute; inset: 8% 6% -4%; background: radial-gradient(ellipse at center, rgba(79, 157, 88, 0.45), transparent 70%); filter: blur(60px); z-index: 0; }
@@ -468,6 +470,11 @@ footer a:hover { color: var(--text); }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
           <span id="texto-link-iso">Download em breve</span>
         </a>
+        <a class="botao secundario" id="link-torrent" href="#baixar" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v8a5 5 0 0 0 10 0V4"/><path d="M7 4h3v8a2 2 0 0 0 4 0V4h3"/></svg>
+          Torrent
+        </a>
+        <p class="info-versao" id="nota-torrent" hidden>O torrent baixa o mesmo arquivo, dividindo a banda com quem já tem a ISO.</p>
         <h4>Confira se o download veio inteiro</h4>
         <div class="hash"><code id="sha256">O código SHA256 aparece aqui quando a versão for publicada.</code><button type="button" id="copiar-hash">Copiar</button></div>
         <p class="info-versao">No Linux ou no macOS:</p>
@@ -645,6 +652,12 @@ footer a:hover { color: var(--text); }
     isoLink.classList.remove("desativado");
     isoLink.removeAttribute("aria-disabled");
     setText("texto-link-iso", "Baixar a ISO");
+  }
+  if (release.torrent) {
+    var torrentLink = document.getElementById("link-torrent");
+    torrentLink.href = release.torrent;
+    torrentLink.hidden = false;
+    document.getElementById("nota-torrent").hidden = false;
   }
   if (release.codigo) {
     var sourceLink = document.getElementById("link-codigo");

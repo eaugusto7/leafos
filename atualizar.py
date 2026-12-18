@@ -22,6 +22,7 @@ parser = argparse.ArgumentParser(description="Atualiza o site com a versão, o t
 parser.add_argument("iso")
 parser.add_argument("--versao", required=True)
 parser.add_argument("--url", required=True, help="endereço de download da ISO, por exemplo o da release no GitHub")
+parser.add_argument("--torrent", default="", help="endereço do arquivo .torrent")
 parser.add_argument("--codigo", default="", help="endereço do repositório")
 arguments = parser.parse_args()
 
@@ -33,6 +34,7 @@ information = {
     "tamanho": human_size(iso_path.stat().st_size),
     "sha256": checksum,
     "url": arguments.url,
+    "torrent": arguments.torrent,
     "codigo": arguments.codigo,
 }
 site_directory = Path(__file__).resolve().parent
